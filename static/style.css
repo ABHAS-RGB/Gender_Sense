@@ -12,6 +12,7 @@
     --secondary-color: #f4a261;
     --secondary-dark: #e08a45;
     --accent-color: #2a9d8f;
+    --accent-dark: #1f7a6f;
     --light-bg: #f8f9fa;
     --dark-bg: #212529;
     --text-dark: #333;
@@ -110,11 +111,11 @@ section {
 .btn-secondary:hover {
     background-color: var(--secondary-dark);
 }
-.bnt-accent {
+.btn-accent {
     background-color: var(--accent-color);
     color: white;
 }
-.bnt-accent:hover {
+.btn-accent:hover {
     background-color: var(--accent-dark);
     color: white;
 }

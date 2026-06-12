@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Gender Sensitization</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+                    <div class="logo">
+                        <h1>GenderSense</h1>
+                    </div>
+                   <ul class="nav-links">
+                        <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+                        <li><a href="{{ url_for('about') }}">About</a></li>
+                        <li><a href="{{ url_for('resources') }}">Resources</a></li>
+                         <li><a href="{{ url_for('glossary') }}">Glossary</a></li>
+                          <li><a href="{{ url_for('quiz') }}">Quiz</a></li>
+<li><a href="{{ url_for('scenarios') }}">Scenarios</a></li>
+                   <li><a href="{{ url_for('certificate') }}">Certificate</a></li>
+                              <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                              {% if current_user.is_authenticated %}
+                              <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                              {% else %}
+                              <li><a href="{{ url_for('login') }}">Login</a></li>
+                              <li><a href="{{ url_for('signup') }}" class="btn-signup" style="background: #e74c3c; color: white; padding: 5px 15px; border-radius: 20px;">Sign Up</a></li>
+                              {% endif %}
+                                </ul>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>About GenderSense</h1>
+            <p>Building a more inclusive tomorrow through education and awareness</p>
+        </section>
+
+        <section class="mission">
+            <div class="container">
+                <h2>Our Mission</h2>
+                <p>We strive to create awareness and promote understanding of gender sensitization through education, resources, and community engagement.</p>
+            </div>
+        </section>
+
+        <section class="charts-section" style="padding: 60px 0; background: #f8f9fa;">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 40px; color: #6a4c93;">Why gender sensitization is critical today</h2>
+                <div class="charts-grid" style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
+                    <div class="chart-card" style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); flex: 1; min-width: 300px;">
+                        <h3 style="text-align: center; margin-bottom: 20px; color: #555; font-size: 1.2rem;">The Global Wage Gap</h3>
+                        <canvas id="wageGapChart"></canvas>
+                    </div>
+                    <div class="chart-card" style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); flex: 1; min-width: 300px;">
+                        <h3 style="text-align: center; margin-bottom: 20px; color: #555; font-size: 1.2rem;">Global Senior Management Roles (2023)</h3>
+                        <div style="max-width: 400px; margin: 0 auto;">
+                            <canvas id="managementChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="team">
+            <div class="container">
+                <h2>Our Team</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">👩‍💼</div>
+                        <h3>ABHAS MISHRA</h3>
+                        <p>Founder & DEVLOPLER</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">👨‍💻</div>
+                        <h3>LUCKY KUMAR</h3>
+                        <p>CHAIRMAN& Education Lead</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section class="values">
+            <div class="container">
+                <h2>Our Values</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <h3>Inclusivity</h3>
+                        <p>Creating spaces where everyone feels welcome and valued</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Education</h3>
+                        <p>Promoting understanding through quality resources</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Respect</h3>
+                        <p>Fostering mutual respect and dignity for all</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: 2401010012@KRMU.edu.in</p>
+                    <p>Phone: 2401010037</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Twitter</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GenderSense. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Wage Gap Chart
+        const ctxWage = document.getElementById('wageGapChart').getContext('2d');
+        new Chart(ctxWage, {
+            type: 'bar',
+            data: {
+                labels: ['Global Average', 'North America', 'Europe', 'Asia Pacific'],
+                datasets: [
+                    {
+                        label: 'Men Earnings ($)',
+                        data: [100, 100, 100, 100],
+                        backgroundColor: 'rgba(155, 136, 237, 0.4)',
+                        borderColor: 'rgba(155, 136, 237, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Women Earnings for every $100 Men Earn',
+                        data: [77, 81, 83, 65],
+                        backgroundColor: 'rgba(250, 185, 108, 0.8)',
+                        borderColor: 'rgba(250, 185, 108, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        // Management Chart
+        const ctxMgmt = document.getElementById('managementChart').getContext('2d');
+        new Chart(ctxMgmt, {
+            type: 'doughnut',
+            data: {
+                labels: ['Men in Leadership', 'Women in Leadership'],
+                datasets: [{
+                    data: [71, 29],
+                    backgroundColor: [
+                        '#9b88ed',
+                        '#fab96c'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '60%'
+            }
+        });
+    </script>
+</body>
+</html>

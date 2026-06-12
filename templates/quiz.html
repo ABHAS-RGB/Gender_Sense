@@ -4,12 +4,12 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Gender Sensitization Quiz</title>
-        <link rel="stylesheet" href="styles.css" />
+        <link rel="stylesheet" href="{{ url_for('static', filename='stylequize.css') }}" />
         
             <link rel="stylesheet " href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
             
         
-        <link rel="stylesheet" href="stylequize.css" />
+        <link rel="stylesheet" href="{{ url_for('static', filename='stylequize.css') }}" />
         
     </head>
     <body>
@@ -19,14 +19,22 @@
                     <div class="logo">
                         <h1>GenderSense</h1>
                     </div>
-                    <ul class="nav-links">
-                        <li><a href="indexmain.html">Home</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="resource.html">Resources</a></li>
-                        <li><a href="gloassry.html">Glossary</a></li>
-                        <li><a href="#" class="active">Quiz</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
+                   <ul class="nav-links">
+                        <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+                        <li><a href="{{ url_for('about') }}">About</a></li>
+                        <li><a href="{{ url_for('resources') }}">Resources</a></li>
+                         <li><a href="{{ url_for('glossary') }}">Glossary</a></li>
+                          <li><a href="{{ url_for('quiz') }}">Quiz</a></li>
+<li><a href="{{ url_for('scenarios') }}">Scenarios</a></li>
+                   <li><a href="{{ url_for('certificate') }}">Certificate</a></li>
+                              <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                              {% if current_user.is_authenticated %}
+                              <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                              {% else %}
+                              <li><a href="{{ url_for('login') }}">Login</a></li>
+                              <li><a href="{{ url_for('signup') }}" class="btn-signup" style="background: #e74c3c; color: white; padding: 5px 15px; border-radius: 20px;">Sign Up</a></li>
+                              {% endif %}
+                                </ul>
                     <div class="hamburger">
                         <span></span>
                         <span></span>
@@ -737,14 +745,14 @@
                     <div class="footer-links">
                         <h3>Quick Links</h3>
                         <ul>
-                            <li><a href="indexmain.html">Home</a></li>
-                            <li><a href="about.html">About</a></li>
+                            <li><a href="{{ url_for('home') }}">Home</a></li>
+                            <li><a href="{{ url_for('about') }}">About</a></li>
                             <li>
-                                <a href="resource.html">Resources</a>
+                                <a href="{{ url_for('resources') }}">Resources</a>
                             </li>
-                            <li><a href="gloassry.html">Glossary</a></li>
+                            <li><a href="{{ url_for('glossary') }}">Glossary</a></li>
                             <li><a href="#">Quiz</a></li>
-                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="{{ url_for('contact') }}">Contact</a></li>
                         </ul>
                     </div>
                     <div class="footer-contact">
@@ -959,6 +967,9 @@
 
                     // Display results
                     displayResults(score, totalQuestions, results);
+                    
+                    // Save completion to localStorage
+                    localStorage.setItem('quizCompleted', 'true');
 
                     // Switch to results section with transition
                     quizSection.style.opacity = "0";

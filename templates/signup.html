@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - GenderSense</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='contact.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">
+            <h1>GenderSense</h1>
+        </div>
+        <nav>
+                    <div class="logo">
+                        <h1>GenderSense</h1>
+                    </div>
+                   <ul class="nav-links">
+                        <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+                        <li><a href="{{ url_for('about') }}">About</a></li>
+                        <li><a href="{{ url_for('resources') }}">Resources</a></li>
+                         <li><a href="{{ url_for('glossary') }}">Glossary</a></li>
+                          <li><a href="{{ url_for('quiz') }}">Quiz</a></li>
+<li><a href="{{ url_for('scenarios') }}">Scenarios</a></li>
+                   <li><a href="{{ url_for('certificate') }}">Certificate</a></li>
+                              <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                              {% if current_user.is_authenticated %}
+                              <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                              {% else %}
+                              <li><a href="{{ url_for('login') }}">Login</a></li>
+                              <li><a href="{{ url_for('signup') }}" class="btn-signup" style="background: #e74c3c; color: white; padding: 5px 15px; border-radius: 20px;">Sign Up</a></li>
+                              {% endif %}
+                                </ul>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </nav>
+    </div>
+</header>
+
+<section class="contact-hero">
+    <div class="glass-container">
+        <div class="contact-header">
+            <h2>Create an Account</h2>
+            <p>Join us to build a more inclusive society.</p>
+        </div>
+
+        <div class="contact-wrapper">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                <div class="flash-messages">
+                  {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <form class="contact-form glass-form" action="{{ url_for('signup') }}" method="POST">
+                
+                <div class="input-group">
+                    <input type="text" name="name" id="name" placeholder=" " required>
+                    <label for="name">Full Name</label>
+                </div>
+                
+                <div class="input-group">
+                    <input type="email" name="email" id="email" placeholder=" " required>
+                    <label for="email">Email Address</label>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" name="password" id="password" placeholder=" " required>
+                    <label for="password">Password</label>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" name="confirm_password" id="confirm_password" placeholder=" " required>
+                    <label for="confirm_password">Confirm Password</label>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span>Sign Up</span>
+                </button>
+                
+                <p style="text-align: center; margin-top: 20px; color: white;">
+                    Already have an account? <a href="{{ url_for('login') }}" style="color: #f4a261; text-decoration: none; font-weight: 500;">Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

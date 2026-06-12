@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - GenderSense</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='contact.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">
+            <h1>GenderSense</h1>
+        </div>
+        <nav>
+                    <div class="logo">
+                        <h1>GenderSense</h1>
+                    </div>
+                   <ul class="nav-links">
+                        <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+                        <li><a href="{{ url_for('about') }}">About</a></li>
+                        <li><a href="{{ url_for('resources') }}">Resources</a></li>
+                         <li><a href="{{ url_for('glossary') }}">Glossary</a></li>
+                          <li><a href="{{ url_for('quiz') }}">Quiz</a></li>
+<li><a href="{{ url_for('scenarios') }}">Scenarios</a></li>
+                   <li><a href="{{ url_for('certificate') }}">Certificate</a></li>
+                              <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                              {% if current_user.is_authenticated %}
+                              <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                              {% else %}
+                              <li><a href="{{ url_for('login') }}">Login</a></li>
+                              <li><a href="{{ url_for('signup') }}" class="btn-signup" style="background: #e74c3c; color: white; padding: 5px 15px; border-radius: 20px;">Sign Up</a></li>
+                              {% endif %}
+                                </ul>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </nav>
+    </div>
+</header>
+
+<section class="contact-hero">
+    <div class="glass-container">
+        <div class="contact-header">
+            <h2>Get in Touch</h2>
+            <p>Have questions or suggestions? We'd love to hear from you.</p>
+        </div>
+
+        <div class="contact-wrapper">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                <div class="flash-messages">
+                  {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <form class="contact-form glass-form" action="{{ url_for('contact') }}" method="POST">
+                {{ form.hidden_tag() }}
+                
+                <div class="input-group">
+                    <input type="text" name="name" id="name" placeholder=" " required>
+                    <label for="name">Full Name</label>
+                </div>
+                
+                <div class="input-group">
+                    <input type="email" name="email" id="email" placeholder=" " required>
+                    <label for="email">Email Address</label>
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" name="subject" id="subject" placeholder=" " required>
+                    <label for="subject">Subject</label>
+                </div>
+                
+                <div class="input-group">
+                    <textarea name="message" id="message" placeholder=" " required></textarea>
+                    <label for="message">Your Message</label>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span>Send Message</span>
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor"/></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Jotform Chatbot Embed -->
+<div id="chatbot-container">
+    <script src='https://cdn.jotfor.ms/agent/embedjs/019eba7b0770765e8b339bb22aef40a45ddc/embed.js'></script>
+</div>
+
+</body>
+</html>

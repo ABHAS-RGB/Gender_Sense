@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Gender Sensitization Platform</title>
-        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
         
     </head>
@@ -15,14 +15,22 @@
                     <div class="logo">
                         <h1>GenderSense</h1>
                     </div>
-                    <ul class="nav-links">
-                        <li><a href="#home" class="active">Home</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="resource.html">Resources</a></li>
-                        <li><a href="gloassry.html">Glossary</a></li>
-                        <li><a href="satndalonequize page.html">Quiz</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
+                   <ul class="nav-links">
+                        <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+                        <li><a href="{{ url_for('about') }}">About</a></li>
+                        <li><a href="{{ url_for('resources') }}">Resources</a></li>
+                         <li><a href="{{ url_for('glossary') }}">Glossary</a></li>
+                          <li><a href="{{ url_for('quiz') }}">Quiz</a></li>
+<li><a href="{{ url_for('scenarios') }}">Scenarios</a></li>
+                   <li><a href="{{ url_for('certificate') }}">Certificate</a></li>
+                              <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                              {% if current_user.is_authenticated %}
+                              <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                              {% else %}
+                              <li><a href="{{ url_for('login') }}">Login</a></li>
+                              <li><a href="{{ url_for('signup') }}" class="btn-signup" style="background: #e74c3c; color: white; padding: 5px 15px; border-radius: 20px;">Sign Up</a></li>
+                              {% endif %}
+                                </ul>
                     <div class="hamburger">
                         <span></span>
                         <span></span>
@@ -40,8 +48,8 @@
                         <h1>Building a Gender-Inclusive Society</h1>
                         <p>Learn, engage, and contribute to creating a more inclusive environment where everyone feels valued regardless of gender identity.</p>
                         <div class="hero-buttons">
-                            <a href="resource.html" class="btn btn-primary">Explore Resources</a>
-                            <a href="satndalonequize page.html" class="btn btn-accent">Take the Quiz</a>
+                            <a href="{{ url_for('resources') }}" class="btn btn-primary">Explore Resources</a>
+                            <a href="{{ url_for('quiz') }}" class="btn btn-accent">Take the Quiz</a>
                         </div>
                     </div>
                 </div>
@@ -159,11 +167,75 @@
                     <div class="quiz-intro">
                         <p>Ready to see how much you know about gender sensitization concepts? Take our interactive quiz to test your knowledge and learn more about creating inclusive environments.</p>
                         <div class="quiz-buttons">
-                            <a href="satndalonequize page.html" class="btn btn-primary quiz-start-btn">Take Standalone Quiz</a>
+                            <a href="{{ url_for('quiz') }}" class="btn btn-primary quiz-start-btn">Take Standalone Quiz</a>
                             <p style="margin: 10px 0; font-size: 0.9em; opacity: 0.8;">Our improved quiz with built-in results (recommended)</p>
                         </div>
                     </div>
                 </div>
+            </section>
+
+            <!-- Myths Section -->
+            <section class="myths-section" style="padding: 80px 0; background: white;">
+                <div class="container">
+                    <div class="myths-grid" style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
+                        <div class="myth-card" style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); flex: 1; min-width: 300px; text-align: center; transition: transform 0.3s ease;">
+                            <h3 style="color: #e74c3c; margin-bottom: 20px; font-size: 1.5rem;">Myth</h3>
+                            <p style="font-size: 1.1rem; color: #555;">"Gender equality only benefits women."</p>
+                        </div>
+                        <div class="myth-card" style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); flex: 1; min-width: 300px; text-align: center; transition: transform 0.3s ease;">
+                            <h3 style="color: #e74c3c; margin-bottom: 20px; font-size: 1.5rem;">Myth</h3>
+                            <p style="font-size: 1.1rem; color: #555;">"Men are naturally better at STEM."</p>
+                        </div>
+                        <div class="myth-card" style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); flex: 1; min-width: 300px; text-align: center; transition: transform 0.3s ease;">
+                            <h3 style="color: #e74c3c; margin-bottom: 20px; font-size: 1.5rem;">Myth</h3>
+                            <p style="font-size: 1.1rem; color: #555;">"Feminism is about hating men."</p>
+                        </div>
+                    </div>
+                </div>
+                <style>
+                    .myth-card:hover { transform: translateY(-10px); }
+                </style>
+            </section>
+
+            <!-- Pledge Section -->
+            <section class="pledge-section" style="padding: 100px 0; background: linear-gradient(135deg, #6b5b95, #f4a261); color: white; text-align: center; overflow: hidden;">
+                <div class="container">
+                    <h2 style="font-size: 3rem; margin-bottom: 20px; color: white;">Take the Pledge</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9;">Join others in committing to a more inclusive world</p>
+                    
+                    <form action="{{ url_for('pledge') }}" method="POST" style="display: flex; justify-content: center; gap: 15px; margin-bottom: 60px; flex-wrap: wrap;">
+                        <input type="text" name="name" placeholder="Enter your name" required style="padding: 15px 25px; border-radius: 30px; border: none; font-size: 1.1rem; min-width: 300px; outline: none; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        <button type="submit" style="padding: 15px 35px; border-radius: 30px; border: none; background: white; color: #333; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.15)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.1)';">Sign Pledge</button>
+                    </form>
+                </div>
+                
+                <!-- Marquee for pledges -->
+                <div class="pledge-marquee" style="display: flex; overflow: hidden; white-space: nowrap; padding: 20px 0; background: rgba(255,255,255,0.1);">
+                    <div class="marquee-content" style="display: flex; gap: 20px; animation: scroll 30s linear infinite;">
+                        {% if pledges and pledges|length > 0 %}
+                            {% for p in pledges %}
+                                <div class="pledge-badge" style="background: rgba(255,255,255,0.2); padding: 10px 25px; border-radius: 30px; font-weight: 500;">{{ p }}</div>
+                            {% endfor %}
+                            <!-- Duplicate for continuous scrolling illusion -->
+                            {% for p in pledges %}
+                                <div class="pledge-badge" style="background: rgba(255,255,255,0.2); padding: 10px 25px; border-radius: 30px; font-weight: 500;">{{ p }}</div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="pledge-badge" style="background: rgba(255,255,255,0.2); padding: 10px 25px; border-radius: 30px; font-weight: 500;">Sarah Jenkins</div>
+                            <div class="pledge-badge" style="background: rgba(255,255,255,0.2); padding: 10px 25px; border-radius: 30px; font-weight: 500;">Raj Patel</div>
+                            <div class="pledge-badge" style="background: rgba(255,255,255,0.2); padding: 10px 25px; border-radius: 30px; font-weight: 500;">Emily Chen</div>
+                            <div class="pledge-badge" style="background: rgba(255,255,255,0.2); padding: 10px 25px; border-radius: 30px; font-weight: 500;">Michael Chang</div>
+                            <div class="pledge-badge" style="background: rgba(255,255,255,0.2); padding: 10px 25px; border-radius: 30px; font-weight: 500;">Aisha Johnson</div>
+                            <div class="pledge-badge" style="background: rgba(255,255,255,0.2); padding: 10px 25px; border-radius: 30px; font-weight: 500;">David Smith</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <style>
+                    @keyframes scroll {
+                        0% { transform: translateX(0); }
+                        100% { transform: translateX(calc(-50% - 10px)); } /* Adjust depending on gap */
+                    }
+                </style>
             </section>
 
             <!-- Contact Section -->
@@ -210,10 +282,12 @@
                         <ul>
                             <li><a href="#home">Home</a></li>
                             <li><a href="#about">About</a></li>
-                            <li><a href="resource.html">Resources</a></li>
+                            <li><a href="{{ url_for('resources') }}">Resources</a></li>
                             <li><a href="#glossary">Glossary</a></li>
-                            <li><a href="quiz-standalone.html">Quiz</a></li>
-                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="{{ url_for('quiz') }}">Quiz</a></li>
+<li><a href="{{ url_for('scenarios') }}">Scenarios</a></li>
+                   <li><a href="{{ url_for('certificate') }}">Certificate</a></li>
+                            <li><a href="{{ url_for('contact') }}">Contact</a></li>
                         </ul>
                     </div>
                     <div class="footer-contact">
@@ -233,35 +307,9 @@
             </div>
              <!-- Jotform Chatbot Embed -->
         <div id="chatbot-container">
-            <script src="https://cdn.jotfor.ms/s/umd/latest/for-embedded-agent.js"></script>
-    <script>
-        window.addEventListener("DOMContentLoaded", function() {
-            window.AgentInitializer.init({
-                agentRenderURL: "https://agent.jotform.com/0195f23478cb7ff7ba04eb5fe8b99b02e838",
-                rootId: "JotformAgent-0195f23478cb7ff7ba04eb5fe8b99b02e838",
-                formID: "0195f23478cb7ff7ba04eb5fe8b99b02e838",
-                queryParams: ["skipWelcome=1", "maximizable=1"],
-                domain: "https://www.jotform.com",
-                isDraggable: false,
-                background: "linear-gradient(180deg, #6C73A8 0%, #6C73A8 100%)",
-                buttonBackgroundColor: "#0066C3",
-                buttonIconColor: "#FFFFFF",
-                variant: false,
-                customizations: {
-                    "greeting": "Yes",
-                    "greetingMessage": "Hi! How can I assist you?",
-                    "openByDefault": "No",
-                    "pulse": "Yes",
-                    "position": "right",
-                    "autoOpenChatIn": "0"
-                },
-                isVoice: false,
-            });
-        });
-    </script>
-            </script>
+            <script src='https://cdn.jotfor.ms/agent/embedjs/019eba7b0770765e8b339bb22aef40a45ddc/embed.js'></script>
         </div>
-        <script src="logic.js"></script>
+        <script src="{{ url_for('static', filename='logic.js') }}"></script>
         </footer>
 
         <script>

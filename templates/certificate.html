@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate - GenderSense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- Include html2pdf.js for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        header { background-color: rgba(255, 255, 255, 0.95); }
+        .nav-links { list-style: none; display: flex; gap: 30px; align-items: center; padding: 0; margin: 0; }
+        .logo { display: flex; align-items: center; }
+        .logo h1 { font-size: 1.4rem; margin: 0; color: #6c47c2; }
+
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* Locked UI */
+        #locked-ui {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .lock-icon { font-size: 80px; margin-bottom: 20px; animation: shake 2s infinite ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+        .module-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .module-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f1f1f1;
+            border-radius: 8px;
+            text-align: left;
+            transition: all 0.3s;
+        }
+        .module-item.completed {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+        }
+        .module-icon { font-size: 24px; margin-right: 15px; }
+        .module-item.completed .module-icon { color: #4caf50; }
+        .module-info h4 { margin: 0 0 5px 0; color: #333; }
+        .module-info p { margin: 0; font-size: 0.9rem; color: #777; }
+        .action-buttons { display: flex; justify-content: center; gap: 15px; }
+        .btn { padding: 12px 25px; border-radius: 30px; text-decoration: none; font-weight: 500; font-size: 1rem; border: none; cursor: pointer; transition: 0.3s; }
+        .btn-purple { background-color: #6b5b95; color: white; }
+        .btn-purple:hover { background-color: #5a4a82; transform: translateY(-2px); }
+        .btn-outline { background-color: transparent; border: 2px solid #6b5b95; color: #6b5b95; }
+        .btn-outline:hover { background-color: rgba(107, 91, 149, 0.1); }
+
+        /* Unlocked UI */
+        #unlocked-ui {
+            display: none;
+            width: 100%;
+            max-width: 1000px;
+        }
+        .generator-controls {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .input-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 500; color: #333; }
+        .input-group input {
+            width: 100%; padding: 12px 20px; border: 2px solid #ddd; border-radius: 30px; font-size: 1rem; font-family: 'Poppins', sans-serif; outline: none; transition: border-color 0.3s; box-sizing: border-box;
+        }
+        .input-group input:focus { border-color: #6b5b95; }
+
+        /* Certificate Template */
+        .cert-canvas-wrapper {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+        .certificate {
+            width: 800px;
+            height: 650px;
+            background: url('https://www.transparenttextures.com/patterns/cream-paper.png') #fcfbf9;
+            border: 15px solid #1a237e;
+            box-sizing: border-box;
+            position: relative;
+            padding: 40px;
+            text-align: center;
+            margin: 0 auto;
+            box-shadow: inset 0 0 0 5px #d4af37;
+        }
+        .cert-header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #1a237e;
+            margin: 0;
+            font-weight: 400;
+        }
+        .cert-header h2 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #d4af37;
+            margin-top: 10px;
+        }
+        .cert-body {
+            margin-top: 40px;
+        }
+        .cert-body p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .cert-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #333;
+            border-bottom: 2px solid #d4af37;
+            display: inline-block;
+            min-width: 400px;
+            padding: 0 20px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            min-height: 70px;
+        }
+        .cert-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #444;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .cert-footer {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            right: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .signature-block {
+            text-align: center;
+        }
+        .signature-block img {
+            height: 50px;
+            display: block;
+            margin: 0 auto 5px;
+            opacity: 0.8;
+        }
+        .signature-line {
+            width: 200px;
+            border-top: 1px solid #333;
+            margin-top: 10px;
+            padding-top: 5px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .seal {
+            width: 100px;
+            height: 100px;
+            background: #d4af37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 2px dashed #b8962e;
+            position: relative;
+        }
+        .seal::before, .seal::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            width: 25px;
+            height: 40px;
+            background: #d4af37;
+            z-index: -1;
+            border-bottom: 10px solid transparent;
+        }
+        .seal::before {
+            left: 15px;
+            transform: rotate(15deg);
+            border-left: 12px solid #b8962e;
+        }
+        .seal::after {
+            right: 15px;
+            transform: rotate(-15deg);
+            border-right: 12px solid #b8962e;
+        }
+        .seal svg {
+            width: 50px;
+            height: 50px;
+            fill: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0;">
+        <div class="logo">
+            <a href="{{ url_for('home') }}" style="text-decoration: none;"><h1>GenderSense</h1></a>
+        </div>
+        <nav>
+                    <div class="logo">
+                        <h1>GenderSense</h1>
+                    </div>
+                   <ul class="nav-links">
+                        <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+                        <li><a href="{{ url_for('about') }}">About</a></li>
+                        <li><a href="{{ url_for('resources') }}">Resources</a></li>
+                         <li><a href="{{ url_for('glossary') }}">Glossary</a></li>
+                          <li><a href="{{ url_for('quiz') }}">Quiz</a></li>
+<li><a href="{{ url_for('scenarios') }}">Scenarios</a></li>
+                   <li><a href="{{ url_for('certificate') }}">Certificate</a></li>
+                              <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                              {% if current_user.is_authenticated %}
+                              <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                              {% else %}
+                              <li><a href="{{ url_for('login') }}">Login</a></li>
+                              <li><a href="{{ url_for('signup') }}" class="btn-signup" style="background: #e74c3c; color: white; padding: 5px 15px; border-radius: 20px;">Sign Up</a></li>
+                              {% endif %}
+                                </ul>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </nav>
+    </div>
+</header>
+
+<div class="main-wrapper">
+    <!-- Locked UI -->
+    <div id="locked-ui">
+        <div class="lock-icon" id="lock-icon">🔒</div>
+        <h2 id="locked-title">Certificate Locked</h2>
+        <p>Complete all learning modules to unlock your personalized certificate.</p>
+
+        <div class="module-list">
+            <div class="module-item" id="mod-quiz">
+                <div class="module-icon">📝</div>
+                <div class="module-info">
+                    <h4>Knowledge Quiz</h4>
+                    <p id="status-quiz">Pending Completion</p>
+                </div>
+            </div>
+            <div class="module-item" id="mod-scenarios">
+                <div class="module-icon">🎭</div>
+                <div class="module-info">
+                    <h4>Interactive Scenarios</h4>
+                    <p id="status-scenarios">Pending Completion</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons" id="locked-actions">
+            <a href="{{ url_for('quiz') }}" class="btn btn-purple">Take Quiz</a>
+            <a href="{{ url_for('scenarios') }}" class="btn btn-outline">Play Scenarios</a>
+        </div>
+    </div>
+
+    <!-- Unlocked UI -->
+    <div id="unlocked-ui">
+        <div class="generator-controls">
+            <div class="input-group">
+                <label for="userName">Enter your full name for the certificate:</label>
+                <input type="text" id="userName" placeholder="e.g. Jane Doe" oninput="updateName()">
+            </div>
+            <button class="btn btn-purple" onclick="downloadPDF()">Download PDF</button>
+        </div>
+
+        <div class="cert-canvas-wrapper">
+            <!-- The Certificate Element that will be exported -->
+            <div class="certificate" id="certificate-node">
+                <div class="cert-header">
+                    <h1>Certificate of Completion</h1>
+                    <h2>GenderSense Training</h2>
+                </div>
+                
+                <div class="cert-body">
+                    <p>This is proudly presented to</p>
+                    <div class="cert-name" id="display-name"></div>
+                    <p class="cert-description">
+                        For successfully completing the interactive modules and demonstrating a thorough understanding of gender sensitization, unconscious bias, and active allyship in the workplace.
+                    </p>
+                </div>
+
+                <div class="cert-footer">
+                    <div class="signature-block">
+                        <div style="font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: #1a237e; border-bottom: 1px solid #333; margin-bottom: 5px;">Abhas</div>
+                        <div class="signature-line" style="border: none; margin-top: 0;">GenderSense Initiative</div>
+                    </div>
+                    
+                    <div class="seal">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+
+                    <div class="signature-block">
+                        <div id="current-date" style="font-size: 1.2rem; color: #333; border-bottom: 1px solid #333; margin-bottom: 5px; padding: 0 20px;"></div>
+                        <div class="signature-line" style="border: none; margin-top: 0;">Date of Completion</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialize date
+    const dateOpts = { year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('current-date').innerText = new Date().toLocaleDateString('en-US', dateOpts);
+
+    // Update name dynamically
+    function updateName() {
+        const inputVal = document.getElementById('userName').value;
+        document.getElementById('display-name').innerText = inputVal;
+    }
+
+    // Check localStorage for completion
+    window.onload = function() {
+        const quizDone = localStorage.getItem('quizCompleted') === 'true';
+        const scenariosDone = localStorage.getItem('scenariosCompleted') === 'true';
+
+        // Update Locked UI status
+        if (quizDone) {
+            document.getElementById('mod-quiz').classList.add('completed');
+            document.getElementById('mod-quiz').querySelector('.module-icon').innerText = '✅';
+            document.getElementById('status-quiz').innerText = 'Completed!';
+        }
+        if (scenariosDone) {
+            document.getElementById('mod-scenarios').classList.add('completed');
+            document.getElementById('mod-scenarios').querySelector('.module-icon').innerText = '✅';
+            document.getElementById('status-scenarios').innerText = 'Completed!';
+        }
+
+        // Check if fully unlocked
+        if (quizDone && scenariosDone) {
+            // Animate unlock
+            document.getElementById('lock-icon').innerText = '🔓';
+            document.getElementById('locked-title').innerText = 'Certificate Unlocked!';
+            document.getElementById('locked-actions').style.display = 'none';
+
+            // Transition to generator after a short delay
+            setTimeout(() => {
+                document.getElementById('locked-ui').style.display = 'none';
+                document.getElementById('unlocked-ui').style.display = 'block';
+            }, 1500);
+        }
+    };
+
+    // Download PDF logic
+    function downloadPDF() {
+        const nameVal = document.getElementById('userName').value.trim();
+        if (!nameVal) {
+            alert('Please enter your name first!');
+            return;
+        }
+        
+        const element = document.getElementById('certificate-node');
+        const opt = {
+            margin:       0,
+            filename:     'GenderSense_Certificate.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2, useCORS: true },
+            jsPDF:        { unit: 'px', format: [800, 600], orientation: 'landscape' }
+        };
+
+        // Show loading state
+        const btn = document.querySelector('.btn-purple');
+        const originalText = btn.innerText;
+        btn.innerText = 'Generating PDF...';
+        btn.style.opacity = '0.7';
+
+        // Generate PDF
+        html2pdf().set(opt).from(element).save().then(() => {
+            btn.innerText = originalText;
+            btn.style.opacity = '1';
+        });
+    }
+</script>
+
+</body>
+</html>
