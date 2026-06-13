@@ -4,7 +4,7 @@ The platform features several key sections. The home page welcomes visitors with
 
 Technically, I built this using HTML5 for structure, CSS3 for styling and responsive design, and JavaScript for interactivity. I incorporated Google Fonts for a modern look and included a simple chatbot in the logic.js file that answers common questions about gender sensitization with predefined responses.
 
-To demonstrate, [run the PowerShell script I prepared to open the main page in a browser]. As you can see, the navigation is intuitive, and the design is clean and user-friendly. You can explore the different pages—try the quiz or interact with the chat bot by asking questions like 'What is gender sensitization?' or 'Why is it important?'
+For demonstrate, https://gendersense.vercel.app/. As you can see, the navigation is intuitive, and the design is clean and user-friendly. You can explore the different pages—try the quiz or interact with the chat bot by asking questions like 'What is gender sensitization?' or 'Why is it important?'
 
 This project was created as my web dev final, showcasing how basic web technologies can address real-world social issues. In the future, I'd like to add more interactive elements, user progress tracking, and multimedia content. Thank you for your time—I'm happy to answer any questions!"
 
