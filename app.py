@@ -95,15 +95,27 @@ class ContactForm(FlaskForm):
     message = TextAreaField('Message', validators=[DataRequired()])
     submit = SubmitField('Send Message')
 
-@app.route('/')
+@app.route('/', methods=['GET', 'POST'])
 def home():
+    form = ContactForm()
+    if form.validate_on_submit():
+        message_data = {
+            'name': form.name.data,
+            'email': form.email.data,
+            'subject': form.subject.data,
+            'message': form.message.data
+        }
+        messages_collection.insert_one(message_data)
+        flash('Message sent successfully!', 'success')
+        return redirect(url_for('home'))
+
     pledges = []
     try:
         pledges_cursor = pledges_collection.find()
         pledges = [p['name'] for p in pledges_cursor if 'name' in p]
     except Exception as e:
         print(f"Database error: {e}")
-    return render_template('index.html', pledges=pledges)
+    return render_template('index.html', pledges=pledges, form=form)
 
 @app.route('/pledge', methods=['POST'])
 def pledge():

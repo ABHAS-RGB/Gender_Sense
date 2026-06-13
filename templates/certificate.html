@@ -241,9 +241,6 @@
 
 <header>
     <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0;">
-        <div class="logo">
-            <a href="{{ url_for('home') }}" style="text-decoration: none;"><h1>GenderSense</h1></a>
-        </div>
         <nav>
                     <div class="logo">
                         <h1>GenderSense</h1>
@@ -423,5 +420,6 @@
     }
 </script>
 
+<script src="{{ url_for('static', filename='mobile_nav.js') }}"></script>
 </body>
 </html>

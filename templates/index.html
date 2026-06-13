@@ -246,7 +246,17 @@
                         <p>Have questions or suggestions? We'd love to hear from you.</p>
                     </div>
                     <div class="contact-container">
-                        <form class="contact-form">
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                          {% if messages %}
+                            <div class="flash-messages" style="width: 100%; margin-bottom: 20px;">
+                              {% for category, message in messages %}
+                                <div class="alert alert-{{ category }}" style="padding: 10px; margin-bottom: 10px; border-radius: 5px; background: #d4edda; color: #155724;">{{ message }}</div>
+                              {% endfor %}
+                            </div>
+                          {% endif %}
+                        {% endwith %}
+                        <form class="contact-form" action="{{ url_for('home') }}" method="POST">
+                            {{ form.hidden_tag() }}
                             <div class="form-group">
                                 <label for="name">Name</label>
                                 <input type="text" id="name" name="name" placeholder="Your name" required>
@@ -337,21 +347,4 @@
             });
         </script>
     </body>
-    </html> -->
-
-
-
-    <!-- 
-    To push your code directly through VS Code, follow these steps:
-
-    1. Open the Source Control panel (click the branch icon on the sidebar or press `Ctrl+Shift+G`).
-    2. If your folder is not already a git repository, click "Initialize Repository".
-    3. Stage your changes by clicking the "+" next to the files or "Stage All Changes".
-    4. Enter a commit message in the message box and click the checkmark to commit.
-    5. If you haven't set a remote, open the terminal (`Ctrl+``) and run:
-        git remote add origin <your-repo-URL>
-    6. Push your code by clicking the "..." menu and selecting "Push", or run:
-        git push -u origin main
-
-    Make sure you have Git installed and are signed in if using GitHub.
-    -->
+    </html>

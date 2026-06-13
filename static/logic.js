@@ -44,8 +44,10 @@ function sendMessage() {
 }
 
 // Optional: Allow the user to press Enter to send a message
-userInput.addEventListener('keypress', function(event) {
-    if (event.key === 'Enter') {
-        sendMessage();
-    }
-});
+if (userInput) {
+    userInput.addEventListener('keypress', function(event) {
+        if (event.key === 'Enter') {
+            sendMessage();
+        }
+    });
+}
